@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fleur Atelier — Bouquet Builder</title>
+  <meta name="description" content="Compose a hand-tied bouquet with real roses, photographed in studio light." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <main id="preview">
+      <div id="viewport" aria-label="Live bouquet preview"></div>
+
+      <div class="preview-top">
+        <div class="studio-chip">
+          <span class="dot"></span>
+          <span id="liveLabel">Composing…</span>
+        </div>
+      </div>
+
+      <div id="toolbar" class="toolbar" role="toolbar" aria-label="Preview controls">
+        <button class="tb-btn" data-tool="zoomOut" aria-label="Zoom out" title="Zoom out">−</button>
+        <button class="tb-btn" data-tool="zoomIn" aria-label="Zoom in" title="Zoom in">+</button>
+        <span class="tb-divider"></span>
+        <button class="tb-btn" data-tool="reset" aria-label="Reset view" title="Reset view">⌂</button>
+        <span class="tb-hint">drag to turn · scroll to zoom</span>
+      </div>
+
+      <div id="bouquetStats" class="bouquet-stats" aria-live="polite">
+        <div class="stat"><span id="statStems">0</span><small>stems</small></div>
+        <div class="stat"><span id="statSize">Empty</span><small>bouquet</small></div>
+        <div class="stat"><span id="statDelivery">Today</span><small>delivery</small></div>
+      </div>
+    </main>
+
+    <aside id="builder">
+      <header class="brand">
+        <h1>Fleur&nbsp;Atelier</h1>
+        <p>Hand-tied, photographed in studio light</p>
+      </header>
+
+      <div class="scroll">
+        <section class="panel" data-cat="wrapping">
+          <button class="cat-head" aria-expanded="true">
+            <span class="cat-idx">01</span>
+            <span class="cat-title">Choose wrapping</span>
+            <span class="chev"></span>
+          </button>
+          <div class="cat-body" id="wrapGrid"></div>
+        </section>
+
+        <section class="panel" data-cat="ribbon">
+          <button class="cat-head" aria-expanded="true">
+            <span class="cat-idx">02</span>
+            <span class="cat-title">Choose ribbon</span>
+            <span class="chev"></span>
+          </button>
+          <div class="cat-body" id="ribbonGrid"></div>
+        </section>
+
+        <section class="panel" data-cat="flowers">
+          <button class="cat-head" aria-expanded="true">
+            <span class="cat-idx">03</span>
+            <span class="cat-title">Choose flowers</span>
+            <span class="chev"></span>
+          </button>
+          <div class="cat-body">
+            <div class="filter-row">
+              <input id="search" type="search" placeholder="Search flowers…" aria-label="Search flowers" />
+            </div>
+            <div class="filter-chips" id="filterChips"></div>
+            <div class="card-grid" id="flowerGrid"></div>
+            <p class="empty" id="emptyState" hidden>No flowers match — try clearing filters.</p>
+          </div>
+        </section>
+
+        <section class="panel" data-cat="fillers">
+          <button class="cat-head" aria-expanded="false">
+            <span class="cat-idx">04</span>
+            <span class="cat-title">Fillers &amp; greenery</span>
+            <span class="chev"></span>
+          </button>
+          <div class="cat-body">
+            <p class="note">The atelier's base foliage is already in your bouquet. Complementary greenery bundles arrive with the next collection.</p>
+            <div class="card-grid">
+              <div class="card card-skeleton">
+                <div class="card-img shimmer"></div>
+                <div class="card-meta">
+                  <div class="shimmer-line"></div>
+                  <div class="shimmer-line short"></div>
+                </div>
+              </div>
+              <div class="card card-skeleton">
+                <div class="card-img shimmer"></div>
+                <div class="card-meta">
+                  <div class="shimmer-line"></div>
+                  <div class="shimmer-line short"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" data-cat="recent">
+          <button class="cat-head" aria-expanded="false">
+            <span class="cat-idx">05</span>
+            <span class="cat-title">Recently added</span>
+            <span class="chev"></span>
+          </button>
+          <div class="cat-body">
+            <div class="recent-list" id="recentList"></div>
+          </div>
+        </section>
+
+        <section class="order-summary" aria-label="Order summary">
+          <div class="os-row"><span>Bouquet</span><span id="osFlowers">0 stems</span></div>
+          <div class="os-row"><span>Wrapping</span><span id="osWrap">Kraft paper</span></div>
+          <div class="os-row"><span>Ribbon</span><span id="osRibbon">Sage</span></div>
+          <div class="os-row total"><span>Subtotal</span><span id="osTotal">€ 0</span></div>
+        </section>
+      </div>
+    </aside>
+
+    <footer id="purchase" aria-label="Purchase panel">
+      <div class="purchase-inner">
+        <div class="purchase-price">
+          <span class="pp-label">Total</span>
+          <span class="pp-value" id="purchaseTotal">€ 0</span>
+          <span class="pp-sub" id="purchaseMeta">0 stems · empty bouquet</span>
+        </div>
+        <div class="purchase-actions">
+          <button class="btn ghost" id="btnSave" aria-label="Save bouquet">Save</button>
+          <button class="btn ghost" id="btnShare" aria-label="Share bouquet">Share</button>
+          <button class="btn primary" id="btnCart" aria-label="Add to cart">Add to cart</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
