@@ -1,0 +1,7 @@
+services:
+  buket:
+    build: .
+    container_name: buket
+    ports:
+      - "8004:80"
+    restart: unless-stopped
