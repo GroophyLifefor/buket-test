@@ -157,6 +157,7 @@ body {
   min-width: 0;
   position: relative;
   z-index: 3;
+  overflow-y: auto;
 }
 .brand {
   padding: 26px 28px 18px;
